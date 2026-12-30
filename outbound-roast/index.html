@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Outbound Roast</title>
+  <meta name="description" content="Paste a cold email or LinkedIn message. Get it scored against a real signal, a named person, and a rewrite that follows a signal-first shape." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080a0f'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%2334d399'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <span class="wordmark">pumpgtm <span class="wordmark-accent">/ roast</span></span>
+      <span class="topbar-note">runs in your browser - nothing is sent anywhere</span>
+    </header>
+
+    <main class="layout">
+      <section class="panel input-panel">
+        <label class="panel-label" for="message-input">Paste a cold email or LinkedIn message</label>
+        <textarea
+          id="message-input"
+          class="input-area"
+          rows="14"
+          placeholder="Hi there, I hope this email finds you well. I wanted to reach out because..."
+        ></textarea>
+        <div class="input-row">
+          <button id="roast-button" class="button button-primary" type="button">Roast it</button>
+          <span class="input-hint">or press Ctrl / Cmd + Enter</span>
+        </div>
+      </section>
+
+      <section id="results" class="panel results-panel" hidden>
+        <div class="score-row">
+          <div class="score-circle">
+            <span id="score-value" class="score-value">0</span>
+            <span class="score-max">/100</span>
+          </div>
+          <div class="score-meta">
+            <span class="score-label">Verdict</span>
+            <span id="verdict-value" class="verdict-value">-</span>
+          </div>
+        </div>
+
+        <div class="results-block">
+          <h2 class="results-heading">What's going on</h2>
+          <ul id="flags-list" class="flags-list"></ul>
+        </div>
+
+        <div class="results-block">
+          <h2 class="results-heading">A rewrite in the signal-first shape</h2>
+          <pre id="rewrite-box" class="rewrite-box"></pre>
+        </div>
+
+        <button id="download-button" class="button button-secondary" type="button">Download the score card</button>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      The rubric is built from the outreach principles PumpGTM already argues for in public: a real reason to write, a named person, no mass-blast phrasing.
+    </footer>
+  </div>
+
+  <script src="js/signals-data.js"></script>
+  <script src="js/roast-engine.js"></script>
+  <script src="js/card-generator.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
